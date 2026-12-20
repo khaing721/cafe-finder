@@ -1,0 +1,133 @@
+% !TEX program = xelatex
+% Cafe Finder final report. Compile with XeLaTeX on Overleaf.
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\usepackage[margin=25mm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{longtable}
+\usepackage{fancyvrb}
+\IfFileExists{kotex.sty}{\usepackage{kotex}}{}
+\setcounter{tocdepth}{1}
+\title{Term Project Final Report\\[6pt]\large Cafe Finder: A Flask-Based Cafe Discovery and Demo Booking Website}
+\author{Project: Cafe Finder (GitHub: khaing721)\\\small Author/team: add your team or member names here}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Cafe Finder provides a simple web interface to explore cafes, view menu information, and submit a demonstration reservation form. The implementation uses Python, Flask, HTML, Jinja2 templates, and CSS. Cafe information is held by the application; there is no database and reservations are not persisted. This report documents requirements, scenarios, application logic, test evidence, limitations, and a reproducible demonstration plan. Results marked ``Not tested'' must not be interpreted as passes.
+\end{abstract}
+\tableofcontents\clearpage
+\section{Overview}
+\subsection{Topic and Purpose}
+People looking for a cafe may want to compare locations and menus before arranging a visit. Cafe Finder is a small educational web application that combines cafe discovery and a demonstration reservation workflow. It supports browsing cafe details and submitting booking information, but does not store a reservation in a database.
+\subsection{Main Features}
+\begin{itemize}
+\item Find cafes by name, location, or nearby station (feature described in the project; search-specific tests remain pending).
+\item View a cafe detail page and corresponding menu information.
+\item Open a booking form, enter customer name, date, time, and guest count; display a demo confirmation for accepted input.
+\item Apply application-side input validation to the booking data.
+\end{itemize}
+\subsection{Runtime Environment}
+\begin{center}\begin{tabularx}{\linewidth}{l X}\toprule
+Item & Details\\\midrule
+Programming language & Python 3 (exact deployed version to record from \texttt{python --version})\\
+Web framework & Flask (installed version to record from deployment environment)\\
+Templates and presentation & Jinja2, HTML, CSS\\
+Execution environment & VS Code, SSH-connected university Linux server; Flask test client used to avoid occupied development ports\\
+Data storage & In-process cafe data; no database; demo reservations are not saved\\
+Source repository & \url{https://github.com/khaing721/cafe-finder}\\\bottomrule
+\end{tabularx}\end{center}
+\section{Requirements and User Scenarios}
+\subsection{Functional Requirements}
+\begin{center}\begin{tabularx}{\linewidth}{l X l}\toprule
+ID & Requirement & Feature\\\midrule
+FR-01 & Search cafes by name & Search\\
+FR-02 & Search cafes by location or nearby station & Search\\
+FR-03 & Display cafe details and menu & Details\\
+FR-04 & Display and accept a booking form & Booking\\
+FR-05 & Check booking fields for invalid values & Validation\\
+FR-06 & Display a demo confirmation after valid submission & Confirmation\\\bottomrule
+\end{tabularx}\end{center}
+These requirements correspond to \texttt{docs/cafe-finder\_spec.xlsx} and the user-scenario Markdown document in the repository.
+\subsection{Scenario 1: Normal Demo Reservation}
+\begin{enumerate}
+\item The customer opens the Cafe Finder homepage.
+\item The customer searches or browses and selects a cafe.
+\item The application displays the cafe's details and menu.
+\item The customer opens the booking form at \texttt{/book/1}.
+\item The customer supplies a name, a future date, 14:00 as the time, and two guests.
+\item The application processes the submission and presents a demonstration confirmation.
+\end{enumerate}
+\textbf{Expected outcome:} the confirmation page is visible. This outcome was observed with Flask's test client using the indicated input.
+\subsection{Scenario 2: Invalid Input (Exception)}
+\begin{enumerate}
+\item The customer opens a booking form and enters invalid booking information, for example a past date or an out-of-range guest count.
+\item The application attempts to validate the input.
+\item The expected response is rejection of the invalid booking with a usable validation message and no confirmation.
+\end{enumerate}
+\textbf{Test status:} this is the intended exception behavior. A dedicated invalid-input test has not yet been recorded in the submitted spreadsheet; it must be executed before reporting a pass.
+\subsection{UML-Style Use-Case Diagram}
+\begin{figure}[htbp]\centering
+\fbox{\begin{minipage}{0.83\linewidth}\centering
+\textbf{Actor: Customer}\\[6pt]
+\begin{tabular}{c}
+Search cafes\\$\downarrow$\\View cafe details and menu\\$\downarrow$\\Enter demo booking\\$\downarrow$\\View confirmation (valid input)
+\end{tabular}
+\end{minipage}}
+\caption{Customer interactions (simplified use-case representation).}\end{figure}
+\subsection{Sequence Diagram for a Valid Demo Booking}
+\begin{figure}[htbp]\centering
+\fbox{\begin{minipage}{0.95\linewidth}\centering\small
+\begin{tabularx}{\linewidth}{l X l}
+\textbf{Sender} & \textbf{Message} & \textbf{Receiver}\\\midrule
+Customer & Open detail and booking page & Browser\\
+Browser & GET /cafe/1 & Flask app\\
+Flask app & Render cafe details & Browser\\
+Browser & GET /book/1 & Flask app\\
+Flask app & Return booking form & Browser\\
+Customer & Enter booking information & Browser\\
+Browser & POST /book/1 & Flask app\\
+Flask app & Return demo confirmation & Browser
+\end{tabularx}\end{minipage}}
+\caption{Requests and responses during the successful demo booking flow.}\end{figure}
+\clearpage
+\section{Queries and Indexes: Application Feature Mapping}
+For this no-database project, the SQL query, indexing, execution-plan, and SQL injection subsections are not applicable. Here ``function'' refers to a Flask route or application behavior, not a database function.
+\begin{center}\begin{tabularx}{\linewidth}{l l X}\toprule
+Feature & Application route & Behavior and input\\\midrule
+Homepage/search & \texttt{/} & Render homepage and cafe discovery UI\\
+Cafe details & \texttt{/cafe/<int:cafe\_id>} & Select cafe and display its details/menu\\
+Demo booking & \texttt{/book/<int:cafe\_id>} & GET displays form; POST validates submission and responds\\\bottomrule
+\end{tabularx}\end{center}
+The mapped behavior is based on the application's route output and previous endpoint tests. The search-filter behavior still requires a distinct test.
+\section{Test Results}
+\subsection{Test Specifications and Observations}
+The following results were obtained through the Flask test client without starting a network listener. An HTTP 200 response establishes that a request completed successfully; it does not alone establish that every element on a page is correct.
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{l X X X l}\toprule
+Case & Input & Expected & Observed & Status\\\midrule
+TC-01 & GET \texttt{/} & HTTP 200 & HTTP 200 & Pass\\
+TC-02 & GET \texttt{/cafe/1} & HTTP 200 & HTTP 200 after template variable fix & Pass\\
+TC-03 & GET \texttt{/book/1} & HTTP 200 & HTTP 200 & Pass\\
+TC-04 & POST \texttt{/book/1}; Test User, tomorrow, 14:00, 2 guests & HTTP 200 and confirmation content & HTTP 200; confirmation text found & Pass\\
+TC-05--06 & Name / location search & Relevant cafe results & Not yet recorded & Pending\\
+TC-07--10 & Invalid date, guest count, or empty name & Reject invalid input & Not yet recorded & Pending\\
+TC-11--12 & Missing cafe and full browser workflow & Handled safely; normal navigation & Not yet recorded & Pending\\\bottomrule
+\end{tabularx}\end{center}
+See \texttt{docs/cafe-finder\_spec.xlsx} for the individual test cases, actual results, and pass/fail fields.
+\subsection{Demo Situations}
+\paragraph{Normal run and result verification.} The homepage, cafe detail page, booking page and one valid demo POST all returned successful test-client results. The booking confirmation marker was found in the response. The browser-based walkthrough and video remain to be recorded.
+\paragraph{Invalid input.} Planned demonstration: submit a date in the past or a guest count outside the permitted range. Capture the visible response and fill in the actual result and pass/fail status in the spreadsheet. No completed observation is claimed here.
+\paragraph{Database-dependent situations.} Concurrent database transactions and interruption/rollback demonstrations are omitted because the project does not use a database or persist reservations.
+\section{Conclusion}
+Cafe Finder presents a coherent small Flask website for browsing cafes, reviewing menus and making demonstration reservations. The verified smoke tests establish basic endpoint availability and confirm a successful demonstration booking response. A variable-name error in the cafe details template was found during testing and corrected. Limitations include no stored bookings or live availability, no database-backed management, incomplete negative-case and browser workflow evidence, and the need to configure a professor-approved server port for deployment. Potential future improvements include persistent reservations, availability checks, fuller automated test coverage, accessible form feedback, and deployment on the assigned university endpoint.
+\appendix
+\section{Repository and Demo Video}
+\begin{itemize}
+\item GitHub repository: \url{https://github.com/khaing721/cafe-finder}
+\item Demo video: \textbf{Link to be added after recording and uploading the demonstration.}
+\item Source files: \texttt{src/app.py}, \texttt{src/templates/}, \texttt{src/static/}.
+\item Supporting document 1: \texttt{cafe-finder\_user-scenario.md} (in docs/).
+\item Supporting document 2: \texttt{cafe-finder\_spec.xlsx} (in docs/).
+\end{itemize}
+\end{document}
