@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Book {{ cafe.name }} | Cafe Finder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☕ Cafe Finder</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="{{ url_for('cafe_detail', cafe_id=cafe_id) }}">
+            Back to Cafe
+        </a>
+    </nav>
+</header>
+
+<section class="booking-section">
+
+    <h1>Reserve Your Visit</h1>
+
+    <h2>{{ cafe.name }}</h2>
+
+    <p>📍 {{ cafe.location }}</p>
+
+    <p>Demo reservation only. Do not enter real personal information.</p>
+
+    {% if error %}
+        <p class="booking-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    <form class="booking-form"
+          action="{{ url_for('book_cafe', cafe_id=cafe_id) }}"
+          method="POST">
+
+        <label for="name">Your Name</label>
+        <input type="text"
+               id="name"
+               name="name"
+               placeholder="Example: Test User"
+               maxlength="60"
+               required>
+
+        <label for="date">Reservation Date</label>
+        <input type="date"
+               id="date"
+               name="date"
+               min="{{ today }}"
+               required>
+
+        <label for="time">Reservation Time</label>
+        <input type="time"
+               id="time"
+               name="time"
+               required>
+
+        <label for="guests">Number of Guests</label>
+
+        <select id="guests" name="guests" required>
+            <option value="1">1 Person</option>
+            <option value="2">2 People</option>
+            <option value="3">3 People</option>
+            <option value="4">4 People</option>
+            <option value="5">5 People</option>
+            <option value="6">6 People</option>
+        </select>
+
+        <button type="submit">
+            Confirm Demo Booking
+        </button>
+
+    </form>
+
+</section>
+
+<footer>
+    <p>© 2026 Cafe Finder</p>
+</footer>
+
+</body>
+</html>

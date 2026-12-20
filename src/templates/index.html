@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Cafe Finder | Discover Cafes in Seoul</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header>
+        <div class="logo">☕ Cafe Finder</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#cafes">Explore Cafes</a>
+        </nav>
+    </header>
+
+    <!-- Homepage -->
+
+    <section class="hero">
+
+        <h1>Find Your Perfect Cafe in Seoul</h1>
+
+        <p>
+            Discover cozy cafes, delicious coffee,
+            and beautiful places to relax.
+        </p>
+
+        <!-- Search Bar -->
+
+       <form action="/" method="GET" class="search-box">
+
+    <select name="search_type">
+
+        <option value="name"
+            {% if search_type == "name" %}selected{% endif %}>
+            Cafe Name
+        </option>
+
+        <option value="location"
+            {% if search_type == "location" %}selected{% endif %}>
+            Location
+        </option>
+
+        <option value="station"
+            {% if search_type == "station" %}selected{% endif %}>
+            Near Station
+        </option>
+
+    </select>
+
+    <input
+        type="text"
+        name="query"
+        placeholder="Search cafes in Seoul..."
+        value="{{ query }}"
+    >
+
+    <button type="submit">
+        🔍 Search
+    </button>
+
+</form>
+
+    </section>
+
+    <!-- Cafe Cards -->
+
+    <section class="cafes" id="cafes">
+
+        <h2>Explore Popular Cafes</h2>
+
+        <p>Find your next favorite coffee spot!</p>
+
+  <div class="cafe-container">
+
+    {% for cafe in cafes %}
+
+    <div class="cafe-card">
+
+        <div class="cafe-icon">☕</div>
+
+        <h3>{{ cafe.name }}</h3>
+
+        <p>📍 {{ cafe.location }}</p>
+
+        <p>🚇 {{ cafe.station }} Station</p>
+
+        <p>{{ cafe.description }}</p>
+<a href="{{ url_for('cafe_detail', cafe_id=cafe.id) }}"
+   class="view-button">
+    View Cafe →
+</a>
+    </div>
+
+    {% else %}
+
+    <p>
+        No cafes found.
+        Please try another name, location, or station.
+    </p>
+
+    {% endfor %}
+
+</div>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>© 2026 Cafe Finder | Made with Flask</p>
+    </footer>
+
+</body>
+</html>

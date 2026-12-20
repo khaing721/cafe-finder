@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ cafe.name }} | Cafe Finder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+
+        <div class="logo">☕ Cafe Finder</div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#cafes">Explore Cafes</a>
+        </nav>
+
+    </header>
+
+    <section class="cafe-detail">
+
+        <h1>{{ cafe.name }}</h1>
+
+        <p>📍 {{ cafe.location }}, Seoul</p>
+
+        <p>🚇 Near {{ cafe.station }} Station</p>
+
+        <p>{{ cafe.description }}</p>
+
+    </section>
+
+    <section class="menu-section">
+
+        <h2>☕ Our Menu</h2>
+
+        <p>Explore our coffee, drinks, and desserts!</p>
+
+        <div class="menu-container">
+
+            {% for item in menu %}
+
+            <div class="menu-card">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>
+                    ₩{{ "{:,}".format(item.price) }}
+                </p>
+
+            </div>
+
+            {% else %}
+
+            <p>Menu information is unavailable.</p>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <section class="booking-section">
+
+        <h2>📅 Visit This Cafe</h2>
+
+        <p>
+            Want to enjoy coffee here?
+            Reserve your visit!
+        </p>
+
+       <a href="{{ url_for('book_cafe', cafe_id=cafe_id) }}">
+   class="view-button">
+    Book Now →
+</a>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Cafe Finder</p>
+    </footer>
+
+</body>
+</html>

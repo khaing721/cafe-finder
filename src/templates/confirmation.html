@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Booking Confirmation | Cafe Finder</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☕ Cafe Finder</div>
+</header>
+
+<section class="booking-section">
+
+    <h1>✅ Demo Booking Received!</h1>
+
+    <p>
+        Your demonstration reservation details:
+    </p>
+
+    <h2>{{ cafe.name }}</h2>
+
+    <p><strong>Name:</strong> {{ name }}</p>
+
+    <p><strong>Date:</strong> {{ booking_date }}</p>
+
+    <p><strong>Time:</strong> {{ booking_time }}</p>
+
+    <p><strong>Guests:</strong> {{ guests }}</p>
+
+    <p>
+        This is a demo confirmation.
+        No actual reservation was made or saved.
+    </p>
+
+    <a href="/" class="view-button">
+        Back to Homepage
+    </a>
+
+</section>
+
+</body>
+</html>
