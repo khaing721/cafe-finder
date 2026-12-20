@@ -49,3 +49,23 @@ flask --app app run
 ## Limitations
 This application currently provides demo bookings.
 Reservations are not stored in a database.
+## Overview
+Cafe Finder is a Flask-based web application for browsing cafes, viewing cafe details, and submitting demo table bookings without a database.
+
+## Runtime Environment
+- Python: 3.12 (no database)
+- Framework: Flask
+
+## How to Run
+```bash
+cd src
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+flask --app app run --host 0.0.0.0 --port 60300
+### Quick Commit & Push in VS Code Terminal
+```bash
+cd ~/cafe-finder
+git add README.md
+git commit -m "https://drive.google.com/file/d/17k3z41l8NJj43F1FVaFDg3eBwoKoiuIJ/view?usp=drive_link"
+git push origin main
