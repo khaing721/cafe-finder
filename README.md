@@ -25,4 +25,6 @@ cd src
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-flask --app app run --host 0.0.0.0 --port 60300
+flask --app app run --host 0.0.0.0 --port 60300 ```
+## Demo Video -
+[Demo Video (Google Drive)](https://drive.google.com/file/d/17k3z41l8NJj43F1FVaFDg3eBwoKoiuIJ/view?usp=drive_link)
